@@ -14,7 +14,9 @@ export default async function getPackageJson(props: TransformerProps): Promise<u
       vike: "^0.4.268",
     },
     devDependencies: {
-      typescript: "^6.0.3",
+      // Netlify's bundler (`zip-it-and-ship-it` → precinct → detective-typescript) imports the
+      // TypeScript compiler API, which TS 7 does not ship, so Netlify apps stay on TS 6.
+      typescript: props.meta.BATI.has("netlify") ? "^6.0.3" : "^7.1.2",
       vite: "^8.0.13",
     },
     type: "module",
