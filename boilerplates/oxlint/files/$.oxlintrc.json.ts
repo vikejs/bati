@@ -3,8 +3,14 @@ import type { TransformerProps } from "@batijs/core";
 export default async function getOxlintJson(props: TransformerProps): Promise<unknown> {
   const oxlintPlugins: string[] = ["eslint", "typescript", "unicorn", "oxc"];
   const jsPlugins: string[] = [];
+  const ignorePatterns: string[] = [];
   // biome-ignore lint/suspicious/noExplicitAny: cast
   const rules: Record<string, any> = {};
+
+  if (props.meta.BATI.has("storybook")) {
+    // Storybook's stock example components are not part of the app.
+    ignorePatterns.push("stories/**");
+  }
 
   if (props.meta.BATI.has("vue")) {
     oxlintPlugins.push("vue");
@@ -42,5 +48,8 @@ export default async function getOxlintJson(props: TransformerProps): Promise<un
     $schema: "./node_modules/oxlint/configuration_schema.json",
     plugins: oxlintPlugins,
     jsPlugins,
+    ignorePatterns,
+    // Rules of JS plugins only run when listed here.
+    rules,
   });
 }

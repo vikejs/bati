@@ -46,7 +46,7 @@ Options:
 
 Examples:
   runner.ts all --react --trpc --check=typecheck,knip
-  runner.ts exact --react --hono --trpc --sqlite --drizzle --eslint --biome --oxlint
+  runner.ts exact --react --hono --trpc --sqlite --drizzle --biome --oxlint
   runner.ts failed`;
 
 const options = {

@@ -10,6 +10,6 @@ export default defineConfig({
     // to knip. `oxlint-tsgolint` is also loaded via the oxlint config rather than
     // via a script, so knip can never detect its usage automatically — it always
     // needs an explicit ignore.
-    ignoreDependencies: ["oxlint", "oxlint-tsgolint"],
+    ignoreDependencies: ["oxlint", "oxlint-tsgolint", "eslint-plugin-solid"],
   },
 });

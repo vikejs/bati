@@ -10,5 +10,7 @@ export default async function getPackageJson(props: TransformerProps): Promise<u
       value: `oxlint --type-aware ${gitIgnore}${CWD}`,
       precedence: 0,
     })
-    .addDevDependencies(["oxlint", "oxlint-tsgolint"]);
+    .addDevDependencies(["oxlint", "oxlint-tsgolint"])
+    // Loaded as a JS plugin by .oxlintrc.json (solid), never imported by the app.
+    .addDevDependencies(["eslint-plugin-solid"], props.meta.BATI.has("solid"));
 }

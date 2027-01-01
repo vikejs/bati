@@ -185,9 +185,10 @@ function skills() {
 
 function linterComments() {
   const onlyLinter = (l: Flags) =>
-    BATI.has(l) && (["eslint", "biome", "oxlint"] as const).filter((x) => BATI.has(x)).length === 1;
-  if (onlyLinter("eslint")) test("no biome/oxlint directives", () => assertAbsent("biome-", "oxlint-"));
-  if (onlyLinter("biome")) test("no eslint directives", () => assertAbsent("eslint-"));
+    BATI.has(l) && (["biome", "oxlint"] as const).filter((x) => BATI.has(x)).length === 1;
+  // ESLint is no longer selectable, so its directives are always stripped.
+  test("no eslint directives", () => assertAbsent("eslint-"));
+  if (onlyLinter("biome")) test("no oxlint directives", () => assertAbsent("oxlint-"));
   if (onlyLinter("oxlint")) test("no biome directives", () => assertAbsent("biome-"));
 }
 
@@ -352,7 +353,6 @@ function checks() {
   const TIMEOUT = 120_000;
   const cli = (cmd: string[], env?: Record<string, string>) =>
     exec(npmCli, ["x", ...cmd], { cwd: appDir, timeout: TIMEOUT, env });
-  if (BATI.has("eslint")) test("eslint", () => cli(["eslint", "--max-warnings", "0", "."]), TIMEOUT);
   if (BATI.has("biome")) test("biome", () => cli(["biome", "lint", "--error-on-warnings"]), TIMEOUT);
   if (BATI.has("oxlint"))
     test(
@@ -373,6 +373,8 @@ function cloudflare() {
 
 async function assertAbsent(...prefixes: string[]) {
   for await (const file of sourceFiles(".")) {
+    // Generated at build time by `wrangler types`, not by Bati.
+    if (file === "worker-configuration.d.ts") continue;
     const content = await readFile(file, "utf-8");
     for (const prefix of prefixes) expect(content, `${file} should not contain "${prefix}"`).not.toContain(prefix);
   }

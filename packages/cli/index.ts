@@ -442,6 +442,24 @@ function checkFlagsExist(flags: string[]) {
   }
 }
 
+// `disabled` features are hidden from `--help`; passing the flag must fail loudly rather than
+// scaffold a project missing what the flag asked for.
+function checkFlagsEnabled(flags: string[]) {
+  const rejected = flags
+    .map((flag) => features.find((f) => kebabCase(f.flag) === kebabCase(flag)) as Feature | undefined)
+    .filter((f): f is Feature => f?.disabled === true);
+
+  if (rejected.length === 0) return;
+
+  for (const feature of rejected) {
+    console.error(
+      `${red("⚠")} Option ${bold(`--${feature.flag}`)} is no longer available.${feature.tooltip ? ` ${feature.tooltip}` : ""}`,
+    );
+  }
+
+  process.exit(5);
+}
+
 function checkRules(flags: string[]) {
   const potentialRulesMessages = execRules(flags as FeatureOrCategory[], rulesMessages);
 
@@ -581,6 +599,7 @@ async function run() {
       ];
 
       checkFlagsExist(flags);
+      checkFlagsEnabled(flags);
       await checkFlagsIncludesUiFramework(flags);
       checkRules(flags);
 

@@ -5,6 +5,6 @@ export default defineConfig({
     return meta.BATI.has("prettier");
   },
   knip: {
-    ignoreDependencies: ["prettier", "eslint-config-prettier"],
+    ignoreDependencies: ["prettier"],
   },
 });
