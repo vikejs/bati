@@ -76,7 +76,7 @@ bun run test:e2e --filter solid,authjs
 > These requirements are only needed for developing the source code of Bati. `@bati/cli` itself can be used with Windows and with any package manager.
 
 - Node.js `>=22.0.0`
-- Bun `>=1.3.11`
+- Bun `>=1.5.0`
 - Unix (Linux or macOS)
 
 > [!NOTE]

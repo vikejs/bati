@@ -6,7 +6,7 @@ Bati is a next-generation scaffolding CLI tool for the Vike (Vite-based) ecosyst
 
 **Repository Structure:**
 - **TypeScript monorepo** managed with **bun workspaces** and **Nx**
-- Node.js ≥22 required, Bun ≥1.3.11 (`packageManager` pins `bun@1.3.11`)
+- Node.js ≥22 required, Bun ≥1.5.0 (`packageManager` pins `bun@1.5.0`)
 - Workspaces across `/packages/` (10 packages) and `/boilerplates/` (~50 folders, ~42 user-facing features)
 
 ## Build Commands (Execute in Order)
