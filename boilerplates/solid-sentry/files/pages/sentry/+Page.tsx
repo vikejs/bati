@@ -1,5 +1,5 @@
 import * as Sentry from "@sentry/solid";
-import { createSignal, onMount } from "solid-js";
+import { createSignal, onMount, Show } from "solid-js";
 
 export default function SolidSentryErrorPage() {
   const [sentryClientStatus, setSentryClientStatus] = createSignal({
@@ -21,16 +21,20 @@ export default function SolidSentryErrorPage() {
   return (
     <>
       <h1>Sentry Test Page</h1>
-      {(sentryClientStatus().client_not_loaded ||
-        sentryClientStatus().dsn_missing ||
-        !sentryClientStatus().enabled) && (
+      <Show
+        when={
+          sentryClientStatus().client_not_loaded ||
+          sentryClientStatus().dsn_missing ||
+          !sentryClientStatus().enabled
+        }
+      >
         <p style={{ color: "red" }}>
           <b>Sentry Config Error:</b> {sentryClientStatus().client_not_loaded ? "Client not loaded!" : ""}{" "}
           {!sentryClientStatus().client_not_loaded && sentryClientStatus().dsn_missing ? "DSN is missing! " : ""}
           {!sentryClientStatus().client_not_loaded && !sentryClientStatus().enabled ? "Client is not enabled! " : ""}{" "}
           Vite Mode: {import.meta.env.PROD ? "PROD" : "DEV"}
         </p>
-      )}
+      </Show>
       <div>
         <button
           type="button"

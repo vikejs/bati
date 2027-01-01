@@ -102,7 +102,7 @@ function FeatureGroup(props: {
       arrow={true}
       tooltipClass="text-sm p-0 w-full border-l-2 border-neutral-300 dark:border-neutral-500 shadow-md shadow-base-300 backdrop-blur-md bg-base-300/30 dark:bg-neutral/70"
       arrowClass="shadow shadow-base-300 bg-neutral-300 dark:bg-neutral-500"
-      disabled={props.feature.disabled}
+      disabled={props.feature.disabled && !props.feature.tooltip}
       withReference={true}
       reference={props.reference()}
     >
@@ -204,6 +204,9 @@ function CombinedTooltip(props: { feature: Feature }) {
           </ul>
         </Show>
       </div>
+      <Show when={props.feature.tooltip}>
+        <div class="mx-1 my-2 p-2 rounded border-l-2 border-warning bg-warning/10 text-sm">{props.feature.tooltip}</div>
+      </Show>
       <Show when={props.feature.spectrum}>
         <div class="mx-1 p-2 border-dashed border-t-2 border-t-neutral italic">
           <Switch>

@@ -13,39 +13,39 @@ const matrix = [
   // UI libraries
   suite()
     .matrix({ framework: "react", ui: ["compiled-css", "mantine"] })
-    .linters("eslint", "biome"),
+    .linters("biome"),
   // CSS
   suite()
     .case({ framework: spread(framework), flags: "tailwindcss" })
     .case({ framework: spread(framework), flags: ["tailwindcss", "daisyui"] })
-    .linters("eslint", "biome", "oxlint"),
+    .linters("biome", "oxlint"),
   // analytics
   suite()
     .matrix({ framework: framework.values, analytics: ["plausible.io", "google-analytics", null] })
-    .linters("eslint", "biome", "oxlint"),
+    .linters("biome", "oxlint"),
   // deploy targets (home only)
   suite()
     .case({ framework: spread(framework), flags: "prettier" })
-    .linters("eslint", "biome", "oxlint"),
+    .linters("biome", "oxlint"),
   suite()
     .case({ flags: ["vue", "netlify"] })
-    .linters("eslint", "biome", "oxlint"),
+    .linters("biome", "oxlint"),
   suite()
     .case({ flags: ["react", "edgeone"] })
-    .linters("eslint", "biome", "oxlint"),
+    .linters("biome", "oxlint"),
   suite()
     .matrix({ framework: spread(framework), deploy: "vercel", server: ["hono", "express", "fastify", "elysia", null] })
-    .linters("eslint", "biome", "oxlint"),
+    .linters("biome", "oxlint"),
   // prisma
   suite()
     .matrix({ framework: spread(framework), server: "hono", flags: "prisma", db: ["sqlite", "postgres"] })
-    .linters("eslint", "biome", "oxlint"),
+    .linters("biome", "oxlint"),
   // sentry
-  suite().matrix({ framework: framework.values, flags: "sentry" }).linters("eslint", "biome", "oxlint"),
+  suite().matrix({ framework: framework.values, flags: "sentry" }).linters("biome", "oxlint"),
   // storybook
   suite()
     .case({ framework: spread(framework), flags: "storybook" })
-    .linters("eslint"),
+    .linters("biome"),
   // agent skills — generated for every scaffold; cover the feature-gated branches cheaply (no server)
   suite()
     .case({ framework: "react", server: "hono", data: "trpc", db: "sqlite", orm: "drizzle" })
@@ -53,17 +53,17 @@ const matrix = [
     .mode("none"),
   // linter-comment stripping (no server)
   suite()
-    .matrix({ framework: spread(framework), data: "ts-rest", server: "hono", linter: ["eslint", "biome", "oxlint"] })
+    .matrix({ framework: spread(framework), data: "ts-rest", server: "hono", linter: ["biome", "oxlint"] })
     .mode("none"),
   // aws (cdk synth + Lambda; the assertion owns its setup)
   suite()
     .case({ flags: ["aws", "react", "hono"] })
-    .linters("eslint", "biome", "oxlint")
+    .linters("biome", "oxlint")
     .mode("none"),
   // cloudflare — dev + preview + deploy
   suite()
     .matrix({ framework: "react", deploy: "cloudflare", server: ["hono", null] })
-    .linters("eslint", "biome", "oxlint")
+    .linters("biome", "oxlint")
     .kind("cloudflare"),
   // server + data — full round-trip in dev, smoke in prod/docker. server/data/orm interact pairwise
   // (the data handler + ORM register as middleware on each server), so cover every pair without the
@@ -114,7 +114,7 @@ const matrix = [
       db: ["sqlite", "postgres"],
       orm: "drizzle",
     })
-    .linters("eslint", "biome", "oxlint")
+    .linters("biome", "oxlint")
     .kind("data"),
   // server + auth — auth flows in dev, smoke in prod/docker
   suite()
@@ -143,7 +143,7 @@ const matrix = [
       db: "sqlite",
       orm: ["drizzle", null],
     })
-    .linters("eslint", "biome", "oxlint")
+    .linters("biome", "oxlint")
     .kind("auth"),
 ];
 

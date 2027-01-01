@@ -34,7 +34,7 @@ jobs:
     secrets: inherit
     with:
       os: windows-latest
-      flags: --react --hono --authjs --eslint --biome --oxlint
+      flags: --react --hono --authjs --biome --oxlint
       name: react--hono--authjs
 
   # Fast MacOS — one representative combo
@@ -52,7 +52,7 @@ jobs:
     secrets: inherit
     with:
       os: macos-latest
-      flags: --react --hono --authjs --eslint --biome --oxlint
+      flags: --react --hono --authjs --biome --oxlint
       name: react--hono--authjs
 
   # Full Ubuntu — the matrix is generated from matrix.ts by the init job

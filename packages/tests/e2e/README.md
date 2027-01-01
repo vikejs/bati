@@ -8,7 +8,7 @@ project, via the programmatic Vitest API. One code path for local and CI.
 ```bash
 bun run build                                                # build the CLI + tests-utils first
 bun packages/tests/e2e/runner.ts all                         # the whole matrix
-bun packages/tests/e2e/runner.ts exact --react --mantine --eslint --biome   # one combo (a CI job)
+bun packages/tests/e2e/runner.ts exact --react --mantine --biome   # one combo (a CI job)
 bun packages/tests/e2e/runner.ts --help                      # commands and options
 ```
 

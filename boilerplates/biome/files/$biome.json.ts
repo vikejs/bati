@@ -110,6 +110,10 @@ export default async function getBiomeJson(props: TransformerProps): Promise<unk
         "!dist/*",
         "!node_modules/*",
         "!**/.DS_Store",
+        // Static assets: biome only flags their missing a11y titles.
+        "!**/*.svg",
+        // Storybook's stock example components (same exclusion as the old eslint config).
+        "!stories",
         ...additionalConfig.files.includes,
       ],
     },
