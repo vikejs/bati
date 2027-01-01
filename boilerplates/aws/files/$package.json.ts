@@ -28,7 +28,7 @@ export default async function getPackageJson(props: TransformerProps): Promise<u
       // CDK (infra-as-code) and source-map-support are only loaded by the `cdk/` deploy
       // scripts — never by the app at runtime, and CDK esbuild-bundles the lambda anyway.
       .addDevDependencies(["aws-cdk-lib", "constructs", "source-map-support"])
-      .addDevDependencies(["cdk", "aws-cdk", "@types/node", "@types/which", "typescript", "esbuild", "vitest", "which"])
+      .addDevDependencies(["cdk", "aws-cdk", "@types/node", "@types/which", "esbuild", "vitest", "which"])
       .addDevDependencies(["npm-run-all2"], ["deploy:aws"])
       .addDevDependencies(["tsx"], ["cdk:app"])
   );
